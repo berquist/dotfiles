@@ -1181,6 +1181,29 @@ Links:
       (or (string= filename "config.yaml")
           (string= filename "config_full.yaml"))))
   (add-to-list 'apheleia-skip-functions #'ejb/apheleia-skip-dotdrop)
+  (require 'project)
+  (defun my/rustfmt-config-dir ()
+    "Return the directory containing the rustfmt config for this buffer, or nil.
+Searches upward from the buffer's directory, the way rustfmt does, but
+ignores configs above the project root (e.g. one in $HOME)."
+    (let* ((root (when-let ((proj (project-current)))
+                   (expand-file-name (project-root proj))))
+           (found (locate-dominating-file
+                   default-directory
+                   (lambda (dir)
+                     (or (file-exists-p (expand-file-name "rustfmt.toml" dir))
+                         (file-exists-p (expand-file-name ".rustfmt.toml" dir)))))))
+      (when (and found (or (null root) (file-in-directory-p found root)))
+        found)))
+  (defun my/apheleia-skip-rust-without-rustfmt-config ()
+    "Return non-nil (skip formatting) for Rust buffers lacking rustfmt.toml."
+    (when (and (derived-mode-p 'rust-mode 'rust-ts-mode)
+               (not (my/rustfmt-config-dir)))
+      (message "Apheleia: no rustfmt.toml in project; skipped formatting %s"
+               (buffer-name))
+      t))
+  (add-hook 'apheleia-skip-functions
+            #'my/apheleia-skip-rust-without-rustfmt-config)
   :init
   (apheleia-global-mode 1))
 #+end_src
