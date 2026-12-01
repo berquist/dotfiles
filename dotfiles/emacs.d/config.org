@@ -1129,9 +1129,6 @@ Links:
         '("ruff" "check" "-n" "--fix" "--fix-only" "--stdin-filename" filepath "-"))
   (setf (alist-get 'runic apheleia-formatters)
         '("julia" "--project=@runic" "--startup-file=no" "-e" "using Runic; exit(Runic.main(ARGS))" "--"))
-  (setf (alist-get 'rustfmt apheleia-formatters)
-        ;; add filepath
-        '("rustfmt" "--quiet" "--emit" "stdout" filepath))
   (setf (alist-get 'tombi apheleia-formatters)
         ;; add filepath
         '("tombi" "format" "--stdin-filename" filepath "-"))
