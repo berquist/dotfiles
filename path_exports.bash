@@ -38,37 +38,23 @@ fi
 export apps="${HOME}"/opt/apps
 
 uname="$(uname)"
-if [[ "${uname}" == "Darwin" ]]; then
-    hostname="$(scutil --get LocalHostName)"
-else
-    hostname="$(hostname -s)"
-fi
+# if [[ "${uname}" == "Darwin" ]]; then
+#     hostname="$(scutil --get LocalHostName)"
+# else
+#     hostname="$(hostname -s)"
+# fi
 
-if [[ "${hostname}" == "osmium" ]]; then
-    source /usr/share/lmod/lmod/init/profile
-    module use "${HOME}/modules/osmium"
-
-    # TODO blergh
-    export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python
-    export WORKON_HOME="${HOME}"/data/virtualenvs
-
-    export apps="${HOME}"/data/opt/apps
-
-    export PRE_COMMIT_HOME="${HOME}"/data/.pre-commit
-    export SPACK_ROOT="${HOME}"/data/spack
-    export VAGRANT_HOME="${HOME}"/data/.vagrant.d
-elif [[ "${hostname}" == "s1096537" ]]; then
-    export SPACK_ROOT="${HOME}"/development/forks/spack
-else
-    export PRE_COMMIT_HOME="${HOME}"/.cache/pre-commit
-    if [ -d "${HOME}"/development/personal/forks/spack ]; then
-        export SPACK_ROOT="${HOME}"/development/personal/forks/spack
-    else
-        export SPACK_ROOT="${HOME}"/repositories/spack
-        # export SPACK_ROOT="${HOME}"/development/forks/spack
+for dir in \
+    "${HOME}"/data/development/forks/spack \
+    "${HOME}"/development/personal/forks/spack \
+    "${HOME}"/development/forks/spack \
+    "${HOME}"/data/repositories/spack; do
+    if [ -d "${dir}" ]; then
+        export SPACK_ROOT="${dir}"
+        break
     fi
-    export VAGRANT_HOME="${HOME}"/.vagrant.d
-fi
+done
+unset dir
 
 if [[ "${uname}" == "Darwin" ]]; then
     try_source /opt/homebrew/opt/lmod/init/profile
