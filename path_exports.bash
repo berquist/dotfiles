@@ -38,11 +38,12 @@ fi
 export apps="${HOME}"/opt/apps
 
 uname="$(uname)"
-# if [[ "${uname}" == "Darwin" ]]; then
-#     hostname="$(scutil --get LocalHostName)"
-# else
-#     hostname="$(hostname -s)"
-# fi
+# shellcheck disable=SC2034  # hostname is read by dotfiles/zshenv after sourcing
+if [[ "${uname}" == "Darwin" ]]; then
+    hostname="$(scutil --get LocalHostName)"
+else
+    hostname="$(hostname -s)"
+fi
 
 for dir in \
     "${HOME}"/data/development/forks/spack \
