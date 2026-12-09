@@ -31,7 +31,7 @@ setopt beep
 setopt emacs
 
 # ???
-setopt multios  # TODO I don't understand this
+setopt multios # TODO I don't understand this
 unsetopt notify
 setopt pushd_ignore_dups
 
@@ -50,7 +50,7 @@ if [[ $uname == "Darwin" ]]; then
     source "${HOME}"/dotfiles/aliases_macos.bash
 fi
 
-command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)"
+command -v direnv > /dev/null 2>&1 && eval "$(direnv hook zsh)"
 
 # TODO at least the virtualenv plugin isn't persisting inside of tmux, where
 # path_exports isn't being reexecuted (rightly so)
@@ -61,5 +61,3 @@ source "${HOME}"/dotfiles/pyenv.bash
 source "${HOME}"/dotfiles/termsupport_all.bash
 source "${HOME}"/dotfiles/termsupport.zsh
 source "${HOME}"/dotfiles/completion.zsh
-
-try_source "${HOME}/.config/proxy.bash"

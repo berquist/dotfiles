@@ -315,9 +315,6 @@ profiles:
     - f_git_template
     - f_justfile
     - f_yamlfmt.yml
-    - f_zprofile
-    - f_zshenv
-    - f_zshrc
   s1096537:
     dotfiles:
     - d_bat
@@ -338,9 +335,6 @@ profiles:
     - f_startup.jl
     - f_yamlfmt.yml
     - f_yamllint_config
-    - f_zprofile
-    - f_zshenv
-    - f_zshrc
   s1096642:
     dotfiles:
     - d_bat
@@ -350,9 +344,6 @@ profiles:
     - f_git_template
     - f_justfile
     - f_yamlfmt.yml
-    - f_zprofile
-    - f_zshenv
-    - f_zshrc
   scandium:
     variables:
       conda_pkg_dir: /home/eric/.conda_pkgs
