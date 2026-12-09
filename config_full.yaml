@@ -47,9 +47,6 @@ dotfiles:
   f_clang-format:
     src: clang-format
     dst: ~/.clang-format
-  f_clisprc.lisp:
-    src: clisprc.lisp
-    dst: ~/.clisprc.lisp
   f_condarc:
     src: condarc
     dst: ~/.condarc
@@ -140,9 +137,6 @@ dotfiles:
   f_rc:
     src: ssh/rc
     dst: ~/.ssh/rc
-  f_sbclrc:
-    src: sbclrc
-    dst: ~/.sbclrc
   f_startup.jl:
     src: julia/config/startup.jl
     dst: ~/.julia/config/startup.jl
@@ -255,7 +249,6 @@ profiles:
     - f_astylerc
     - f_bash_profile
     - f_bashrc
-    - f_clisprc.lisp
     - f_condarc
     - f_config.nix
     - f_cookiecutterrc
@@ -280,7 +273,6 @@ profiles:
     - f_paru.conf
     - f_pdbrc
     - f_pip.conf
-    - f_sbclrc
     - f_startup.jl
     - f_vmdrc
     - f_yamlfmt.yml

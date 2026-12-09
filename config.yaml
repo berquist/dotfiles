@@ -47,9 +47,6 @@ dotfiles:
   f_clang-format:
     src: clang-format
     dst: ~/.clang-format
-  f_clisprc.lisp:
-    src: clisprc.lisp
-    dst: ~/.clisprc.lisp
   f_condarc:
     src: condarc
     dst: ~/.condarc
@@ -140,9 +137,6 @@ dotfiles:
   f_rc:
     src: ssh/rc
     dst: ~/.ssh/rc
-  f_sbclrc:
-    src: sbclrc
-    dst: ~/.sbclrc
   f_startup.jl:
     src: julia/config/startup.jl
     dst: ~/.julia/config/startup.jl
@@ -245,7 +239,6 @@ profiles:
     dotfiles:
     # - d_emacs.d
     - f_ansible.cfg
-    - f_clisprc.lisp
     - f_condarc
     - f_config.nix
     - f_cuby4
@@ -261,7 +254,6 @@ profiles:
     - f_override.conf
     - f_paru.conf
     - f_pip.conf
-    - f_sbclrc
     - f_startup.jl
   sanguinello:
     dotfiles:
@@ -328,7 +320,6 @@ profiles:
     - f_ipython_kernel_config.py
     # - f_nanorc
     - f_pip.conf
-    # - f_sbclrc
   sems-containers-son:
     dotfiles:
     - d_bat
