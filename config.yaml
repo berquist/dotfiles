@@ -346,6 +346,6 @@ profiles:
     - f_git_template
     - f_justfile
     - f_yamlfmt.yml
-  suwayomi-dev:
-    include:
-    - rhodium
+  # suwayomi-dev:
+  #   include:
+  #   - rhodium
