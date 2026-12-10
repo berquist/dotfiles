@@ -21,7 +21,6 @@ prepend_to_path "${HOME}"/opt/bin/scripts
 # prepend_to_path "${HOME}"/.node_modules/bin
 prepend_to_path "${HOME}"/go/bin
 # prepend_to_path "${HOME}/.poetry/bin"
-prepend_to_path "${PYENV_ROOT}/bin"
 prepend_to_path "${HOME}/.cargo/bin"
 prepend_to_path "${HOME}/.nimble/bin"
 prepend_to_path "${HOME}/.juliaup/bin"
