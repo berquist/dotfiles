@@ -6,5 +6,9 @@ if [[ -z "${RBENV_ROOT}" ]]; then
 fi
 
 if command -v rbenv >&/dev/null; then
-    eval "$(rbenv init - --no-rehash zsh)"
+    if [ -n "$ZSH_VERSION" ]; then
+        eval "$(rbenv init - --no-rehash zsh)"
+    elif [ -n "$BASH_VERSION" ]; then
+        eval "$(rbenv init - --no-rehash bash)"
+    fi
 fi

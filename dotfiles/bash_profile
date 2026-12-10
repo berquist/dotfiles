@@ -1,4 +1,3 @@
 #!/usr/bin/env bash
 
-[[ -f ~/.profile ]] && source ~/.profile
-[[ -f ~/.bashrc ]] && source ~/.bashrc
+source "${HOME}"/dotfiles/path_exports.bash

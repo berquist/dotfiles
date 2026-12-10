@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-# if [ -n "$__SOURCED_PATH_EXPORTS" ]; then return; fi
-# echo "running path_exports"
+if [ -n "$__SOURCED_PATH_EXPORTS" ]; then return; fi
+echo "running path_exports"
 export __SOURCED_PATH_EXPORTS=1
 
 export LSP_USE_PLISTS=true
@@ -49,7 +49,8 @@ for dir in \
     "${HOME}"/data/development/forks/spack \
     "${HOME}"/development/personal/forks/spack \
     "${HOME}"/development/forks/spack \
-    "${HOME}"/data/repositories/spack; do
+    "${HOME}"/data/repositories/spack \
+    "${HOME}"/spack; do
     if [ -d "${dir}" ]; then
         export SPACK_ROOT="${dir}"
         break

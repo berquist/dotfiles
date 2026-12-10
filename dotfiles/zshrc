@@ -1,8 +1,7 @@
 #!/usr/bin/env zsh
 
+echo "running zshrc"
 export __SOURCED_ZSHRC=1
-
-# echo "running zshrc"
 
 # autoload -U compinit && compinit
 
