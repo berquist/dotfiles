@@ -9,6 +9,7 @@ export LSP_USE_PLISTS=true
 # export npm_config_prefix="${HOME}"/.node_modules
 export RIPGREP_CONFIG_PATH="${HOME}"/dotfiles/ripgreprc
 
+# shellcheck source=/dev/null
 source "${HOME}"/dotfiles/path.sh
 try_source "${HOME}"/dotfiles/pyenv.bash
 try_source "${HOME}"/dotfiles/rbenv.bash
@@ -32,6 +33,7 @@ prepend_to_path "${HOME}/.lmstudio/bin"
 NVM_DIR="$HOME/.nvm"
 if [ -d "${NVM_DIR}" ]; then
     export NVM_DIR
+    # shellcheck source=/dev/null
     source "${NVM_DIR}"/nvm.sh
 fi
 
@@ -62,9 +64,11 @@ if [[ "${uname}" == "Darwin" ]]; then
     try_source /opt/homebrew/opt/lmod/init/profile
 fi
 
+# shellcheck source=/dev/null
 [[ -d "${SPACK_ROOT}" ]] && source "${SPACK_ROOT}"/share/spack/setup-env.sh
 
 nix_daemon_path='/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
 if [[ ! $(command -v nix) && -e ${nix_daemon_path} ]]; then
+    # shellcheck source=/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
     source ${nix_daemon_path}
 fi
