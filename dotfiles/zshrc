@@ -56,7 +56,7 @@ command -v direnv > /dev/null 2>&1 && eval "$(direnv hook zsh)"
 if [[ -n "${TMUX}" ]]; then
     source "${HOME}"/dotfiles/path_exports.bash
 fi
-source "${HOME}"/dotfiles/pyenv.bash
+
 source "${HOME}"/dotfiles/termsupport_all.bash
 source "${HOME}"/dotfiles/termsupport.zsh
 source "${HOME}"/dotfiles/completion.zsh
