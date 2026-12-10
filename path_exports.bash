@@ -11,7 +11,8 @@ export RIPGREP_CONFIG_PATH="${HOME}"/dotfiles/ripgreprc
 
 # shellcheck source=/dev/null
 source "${HOME}"/dotfiles/path.sh
-try_source "${HOME}"/dotfiles/pyenv.bash
+# Stop using pyenv
+# try_source "${HOME}"/dotfiles/pyenv.bash
 try_source "${HOME}"/dotfiles/rbenv.bash
 prepend_to_path "${HOME}"/personal_scripts
 prepend_to_path "${HOME}"/opt/bin
