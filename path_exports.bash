@@ -48,7 +48,9 @@ else
 fi
 
 for dir in \
+    "${HOME}"/data/development/github/forks/python/spack/spack \
     "${HOME}"/data/development/forks/spack \
+    "${HOME}"/development/github/forks/python/spack/spack \
     "${HOME}"/development/personal/forks/spack \
     "${HOME}"/development/forks/spack \
     "${HOME}"/data/repositories/spack \
