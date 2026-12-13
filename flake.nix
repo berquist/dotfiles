@@ -5,35 +5,35 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     home-manager = {
-      inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/home-manager/master";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixpkgs-x86_64-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
 
     home-manager-x86_64-darwin = {
-      inputs.nixpkgs.follows = "nixpkgs-x86_64-darwin";
       url = "github:nix-community/home-manager/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-x86_64-darwin";
     };
 
     emacs-overlay = {
-      inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/emacs-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-darwin = {
-      inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-darwin-emacs = {
-      inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-giant/nix-darwin-emacs";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nur-berquist = {
-      inputs.nixpkgs.follows = "nixpkgs";
       url = "github:berquist/nur";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     my-fonts.url = "git+https://codeberg.org/berquist/my-fonts.nix";
