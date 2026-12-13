@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 if [ -n "$__SOURCED_INTERACTIVE_EXPORTS" ]; then return; fi
-echo "running interactive_exports"
+# echo "running interactive_exports"
 export __SOURCED_INTERACTIVE_EXPORTS=1
 
 export DFT_OVERRIDE='*.mdxml:XML'
@@ -25,6 +25,7 @@ export PYENV_VIRTUALENV_DISABLE_PROMPT=1
 export VIRTUAL_ENV_DISABLE_PROMPT=1
 
 if command -v virtualenvwrapper_lazy.sh > /dev/null 2>&1; then
+    # shellcheck source=/dev/null
     source "$(command -v virtualenvwrapper_lazy.sh)"
 fi
 

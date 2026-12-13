@@ -1,6 +1,7 @@
 #!/usr/bin/env zsh
 
-echo "running zshrc"
+if [ -n "${__SOURCED_ZSHRC}" ]; then return; fi
+# echo "running zshrc"
 export __SOURCED_ZSHRC=1
 
 # autoload -U compinit && compinit
