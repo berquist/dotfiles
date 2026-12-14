@@ -1,3 +1,7 @@
 #!/usr/bin/env bash
 
+if [ -n "${__SOURCED_BASH_PROFILE}" ]; then return; fi
+# echo "running bash_profile"
+export __SOURCED_BASH_PROFILE=1
+
 source "${HOME}"/dotfiles/path_exports.bash
