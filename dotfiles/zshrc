@@ -2,7 +2,7 @@
 
 if [ -n "${__SOURCED_ZSHRC}" ]; then return; fi
 # echo "running zshrc"
-export __SOURCED_ZSHRC=1
+__SOURCED_ZSHRC=1
 
 # autoload -U compinit && compinit
 
@@ -50,9 +50,10 @@ fi
 
 command -v direnv > /dev/null 2>&1 && eval "$(direnv hook zsh)"
 
-# TODO at least the virtualenv plugin isn't persisting inside of tmux, where
-# path_exports isn't being reexecuted (rightly so)
+# A tmux pane gets its environment from the tmux server, not from this
+# shell, so run path_exports again.
 if [[ -n "${TMUX}" ]]; then
+    unset __SOURCED_PATH_EXPORTS
     source "${HOME}"/dotfiles/path_exports.bash
 fi
 
