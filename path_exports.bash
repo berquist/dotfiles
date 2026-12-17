@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 
+# path.sh only defines functions.  Functions are not exported to child shells,
+# so source it before the guard.
+# shellcheck source=/dev/null
+source "${HOME}"/dotfiles/path.sh
+
 if [ -n "$__SOURCED_PATH_EXPORTS" ]; then return; fi
 # echo "running path_exports"
 export __SOURCED_PATH_EXPORTS=1
@@ -9,8 +14,6 @@ export LSP_USE_PLISTS=true
 # export npm_config_prefix="${HOME}"/.node_modules
 export RIPGREP_CONFIG_PATH="${HOME}"/dotfiles/ripgreprc
 
-# shellcheck source=/dev/null
-source "${HOME}"/dotfiles/path.sh
 # Stop using pyenv
 # try_source "${HOME}"/dotfiles/pyenv.bash
 try_source "${HOME}"/dotfiles/rbenv.bash

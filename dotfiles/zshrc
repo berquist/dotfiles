@@ -44,8 +44,6 @@ source "${HOME}"/dotfiles/slurm.bash
 
 uname=$(uname)
 
-source "${HOME}"/dotfiles/path.sh
-
 if [[ $uname == "Darwin" ]]; then
     source "${HOME}"/dotfiles/aliases_macos.bash
 fi
