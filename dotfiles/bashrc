@@ -5,6 +5,7 @@ if [ -n "${__SOURCED_BASHRC}" ]; then return; fi
 __SOURCED_BASHRC=1
 
 source "${HOME}"/dotfiles/path_exports.bash
+source "${HOME}"/dotfiles/tool_init.bash
 try_source /etc/bashrc
 
 # Commands that should be applied only for interactive shells.
@@ -22,13 +23,6 @@ try_source "${HOME}"/dotfiles/interactive_exports.bash
 try_source "${HOME}"/dotfiles/functions.bash
 
 command -v direnv >/dev/null && eval "$(direnv hook bash)"
-
-# A tmux pane gets its environment from the tmux server, not from this
-# shell, so run path_exports again.
-if [[ -n "${TMUX}" ]]; then
-    unset __SOURCED_PATH_EXPORTS
-    source "${HOME}"/dotfiles/path_exports.bash
-fi
 
 # Automatically added by the Guix install script.
 if [ -n "$GUIX_ENVIRONMENT" ]; then

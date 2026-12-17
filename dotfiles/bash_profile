@@ -5,3 +5,4 @@ if [ -n "${__SOURCED_BASH_PROFILE}" ]; then return; fi
 export __SOURCED_BASH_PROFILE=1
 
 source "${HOME}"/dotfiles/path_exports.bash
+source "${HOME}"/dotfiles/tool_init.bash

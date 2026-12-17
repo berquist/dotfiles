@@ -50,13 +50,6 @@ fi
 
 command -v direnv > /dev/null 2>&1 && eval "$(direnv hook zsh)"
 
-# A tmux pane gets its environment from the tmux server, not from this
-# shell, so run path_exports again.
-if [[ -n "${TMUX}" ]]; then
-    unset __SOURCED_PATH_EXPORTS
-    source "${HOME}"/dotfiles/path_exports.bash
-fi
-
 source "${HOME}"/dotfiles/termsupport_all.bash
 source "${HOME}"/dotfiles/termsupport.zsh
 source "${HOME}"/dotfiles/completion.zsh

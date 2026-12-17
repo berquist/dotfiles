@@ -13,6 +13,9 @@ export LSP_USE_PLISTS=true
 # This messes with nvm.
 # export npm_config_prefix="${HOME}"/.node_modules
 export RIPGREP_CONFIG_PATH="${HOME}"/dotfiles/ripgreprc
+# Non-interactive bash reads only this file.  It defines the lazy stubs for
+# nvm, spack and module.
+export BASH_ENV="${HOME}"/dotfiles/tool_init.bash
 
 # Stop using pyenv
 # try_source "${HOME}"/dotfiles/pyenv.bash
@@ -36,8 +39,6 @@ prepend_to_path "${HOME}/.lmstudio/bin"
 NVM_DIR="$HOME/.nvm"
 if [ -d "${NVM_DIR}" ]; then
     export NVM_DIR
-    # shellcheck source=/dev/null
-    source "${NVM_DIR}"/nvm.sh
 fi
 
 export apps="${HOME}"/opt/apps
@@ -64,13 +65,9 @@ for dir in \
     fi
 done
 unset dir
-
-if [[ "${uname}" == "Darwin" ]]; then
-    try_source /opt/homebrew/opt/lmod/init/profile
-fi
-
-# shellcheck source=/dev/null
-[[ -d "${SPACK_ROOT}" ]] && source "${SPACK_ROOT}"/share/spack/setup-env.sh
+# The spack executable, for programs that do not run it through the shell
+# function.  tool_init.bash loads the function.
+[[ -d "${SPACK_ROOT}" ]] && prepend_to_path "${SPACK_ROOT}"/bin
 
 nix_daemon_path='/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
 if [[ ! $(command -v nix) && -e ${nix_daemon_path} ]]; then
