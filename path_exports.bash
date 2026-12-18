@@ -17,6 +17,12 @@ export RIPGREP_CONFIG_PATH="${HOME}"/dotfiles/ripgreprc
 # nvm, spack and module.
 export BASH_ENV="${HOME}"/dotfiles/tool_init.bash
 
+if [ -f /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [ -f /home/linuxbrew/.linuxbrew/bin/brew ]; then
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi
+
 # Stop using pyenv
 # try_source "${HOME}"/dotfiles/pyenv.bash
 try_source "${HOME}"/dotfiles/rbenv.bash
