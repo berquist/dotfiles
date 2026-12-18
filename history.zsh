@@ -1,15 +1,10 @@
 #!/usr/bin/env zsh
 
 _size=1000000000
-# TODO:
-# - not sure these need to be exported
-# - HISTCONTROL?
-export HISTCONTROL=
-export HISTFILESIZE=${_size}
-export HISTSIZE=${_size}
-export HISTFILE="${HOME}"/.zhistfile
+HISTSIZE=${_size}
+HISTFILE="${HOME}"/.zhistfile
 # Max number of history lines saved
-export SAVEHIST=${_size}
+SAVEHIST=${_size}
 
 ## History command configuration
 setopt append_history
