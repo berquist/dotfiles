@@ -84,3 +84,8 @@ if [ -f /opt/homebrew/opt/lmod/init/profile ]; then
         }
     fi
 fi
+
+if [ -n "${ZSH_VERSION:-}" ] && [ -d "${HOMEBREW_PREFIX:-}"/share/zsh/site-functions ]; then
+    # shellcheck disable=SC2034  # fpath is read by zsh's compinit
+    fpath=("${HOMEBREW_PREFIX}"/share/zsh/site-functions "${fpath[@]}")
+fi

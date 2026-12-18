@@ -40,7 +40,6 @@
       "zotero"
     ];
     enable = true;
-    enableZshIntegration = true;
     masApps = {
       forScore = 363738376;
     };

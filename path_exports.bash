@@ -18,9 +18,9 @@ export RIPGREP_CONFIG_PATH="${HOME}"/dotfiles/ripgreprc
 export BASH_ENV="${HOME}"/dotfiles/tool_init.bash
 
 if [ -f /opt/homebrew/bin/brew ]; then
-    eval "$(/opt/homebrew/bin/brew shellenv)"
+    eval "$(/opt/homebrew/bin/brew shellenv bash)"
 elif [ -f /home/linuxbrew/.linuxbrew/bin/brew ]; then
-    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 fi
 
 # Stop using pyenv
