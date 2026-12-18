@@ -21,11 +21,7 @@
   homebrew = {
     brews = [
       # Nix unstable version is too old
-      {
-        name = "container";
-        start_service = true;
-        restart_service = "changed";
-      }
+      "container"
       "mas"
     ];
     casks = [
