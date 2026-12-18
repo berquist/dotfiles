@@ -6,3 +6,7 @@ export __SOURCED_BASH_PROFILE=1
 
 source "${HOME}"/dotfiles/path_exports.bash
 source "${HOME}"/dotfiles/tool_init.bash
+
+if [[ $- == *i* ]]; then
+    source "${HOME}"/.bashrc
+fi

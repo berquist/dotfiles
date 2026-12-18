@@ -5,10 +5,6 @@ if [[ -z "${RBENV_ROOT}" ]]; then
     [[ -d "${rbenv_root}" ]] && export RBENV_ROOT="${rbenv_root}"
 fi
 
-if command -v rbenv >&/dev/null; then
-    if [ -n "$ZSH_VERSION" ]; then
-        eval "$(rbenv init - --no-rehash zsh)"
-    elif [ -n "$BASH_VERSION" ]; then
-        eval "$(rbenv init - --no-rehash bash)"
-    fi
+if [[ -n "${RBENV_ROOT}" ]]; then
+    prepend_to_path "${RBENV_ROOT}"/shims
 fi

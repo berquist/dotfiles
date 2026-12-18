@@ -1,5 +1,17 @@
 #!/usr/bin/env bash
 
+GPG_TTY="$(tty)"
+export GPG_TTY
+
+if [[ -t 0 ]]; then
+    stty -ixon
+fi
+
+if command -v virtualenvwrapper_lazy.sh > /dev/null 2>&1; then
+    # shellcheck source=/dev/null
+    source "$(command -v virtualenvwrapper_lazy.sh)"
+fi
+
 if [ -n "$__SOURCED_INTERACTIVE_EXPORTS" ]; then return; fi
 # echo "running interactive_exports"
 export __SOURCED_INTERACTIVE_EXPORTS=1
@@ -23,15 +35,3 @@ export MANWIDTH=78
 export PYENV_VIRTUALENV_DISABLE_PROMPT=1
 # disables prompt mangling in virtual_env/bin/activate
 export VIRTUAL_ENV_DISABLE_PROMPT=1
-
-if command -v virtualenvwrapper_lazy.sh > /dev/null 2>&1; then
-    # shellcheck source=/dev/null
-    source "$(command -v virtualenvwrapper_lazy.sh)"
-fi
-
-GPG_TTY="$(tty)"
-export GPG_TTY
-
-if [[ -t 0 ]]; then
-    stty -ixon
-fi

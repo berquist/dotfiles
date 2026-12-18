@@ -5,7 +5,7 @@ if [ -z "${__SOURCED_ZSHENV}" ]; then
     export __SOURCED_ZSHENV=1
 
     source "${HOME}"/dotfiles/path_exports.bash
-    source "${HOME}"/dotfiles/dotfiles-private/machines/"${hostname}"/path_exports.bash
+    try_source "${HOME}"/dotfiles/dotfiles-private/machines/"${hostname}"/path_exports.bash
 fi
 
 # Every zsh, also non-interactive ones and children that skip the block above.

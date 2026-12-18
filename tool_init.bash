@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Lazy stubs for tools that define shell functions: nvm, spack and module.
+# Lazy stubs for tools that define shell functions.
 # Child shells inherit environment variables but not functions, so every
 # shell sources this file:
 #
@@ -48,6 +48,20 @@ if [ -n "${SPACK_ROOT:-}" ] && [ -f "${SPACK_ROOT}"/share/spack/setup-env.sh ]; 
             # shellcheck source=/dev/null
             . "${SPACK_ROOT}"/share/spack/setup-env.sh
             spack "$@"
+        }
+    fi
+fi
+
+if command -v rbenv > /dev/null 2>&1; then
+    if ! typeset -f rbenv > /dev/null; then
+        rbenv() {
+            unset -f rbenv
+            if [ -n "${ZSH_VERSION:-}" ]; then
+                eval "$(command rbenv init - --no-rehash zsh)"
+            else
+                eval "$(command rbenv init - --no-rehash bash)"
+            fi
+            rbenv "$@"
         }
     fi
 fi
