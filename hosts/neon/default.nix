@@ -11,6 +11,7 @@
 
   environment.systemPackages = with pkgs; [
     # cli/tui
+    mosh
     # gui
   ];
 
@@ -22,6 +23,7 @@
     brews = [
       # Nix unstable version is too old
       "container"
+      "gcc"
       "mas"
     ];
     casks = [
@@ -29,14 +31,17 @@
       "discord"
       "domzilla-caffeine"
       "firefox"
-      "ghostty"
       "plexamp"
       "qobuz"
       # Racket is packaged for macOS, but the bundled DrRacket doesn't start?
       "racket"
+      # TODO macOS client not available from their Nix flake?
+      "rex-app"
       "vlc"
+      # TODO why not Nix?
       "zerotier-one"
-      # Nix package has insecure dependency
+      "zoom"
+      # TODO waiting for version bump to 11
       "zotero"
     ];
     enable = true;
