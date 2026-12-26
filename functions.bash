@@ -78,7 +78,20 @@ tmux-attach-or-new() {
     if tmux has-session 2> /dev/null; then
         tmux attach-session
     elif command -v systemd-run > /dev/null 2>&1; then
-        systemd-run --user --scope --quiet --collect --unit=tmux-server -- tmux new-session
+        name=tmux-server
+        if [[ "$(systemctl --user show --property=LoadState --value "${name}".scope)" == "loaded" ]]; then
+            {
+                echo "tmux-attach-or-new: no tmux server found, but ${name}.scope is still loaded."
+                echo "These units and processes are left over:"
+                echo
+                systemctl --user show --property=ConsistsOf --value "${name}".scope |
+                    xargs systemctl --user status --no-pager --full --lines=0 "${name}".scope
+                echo
+                echo "To stop a leftover unit and all its processes: systemctl --user stop <unit>"
+            } >&2
+            return 1
+        fi
+        systemd-run --user --scope --quiet --collect --unit="${name}" -- tmux new-session
     else
         tmux new-session
     fi
