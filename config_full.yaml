@@ -134,9 +134,6 @@ dotfiles:
   f_pip.conf:
     src: config/pip/pip.conf
     dst: ~/.config/pip/pip.conf
-  f_rc:
-    src: ssh/rc
-    dst: ~/.ssh/rc
   f_startup.jl:
     src: julia/config/startup.jl
     dst: ~/.julia/config/startup.jl

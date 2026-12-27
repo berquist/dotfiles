@@ -96,3 +96,27 @@ tmux-attach-or-new() {
         tmux new-session
     fi
 }
+
+# If the SSH agent socket is gone, use the one that tmux got from the client
+# that attached last.  A shell in tmux otherwise keeps the socket path of the
+# SSH connection it was started from, even after that connection closes.
+_tmux_refresh_ssh_auth_sock() {
+    if [[ -z "${TMUX}" ]] || [[ -S "${SSH_AUTH_SOCK}" ]]; then
+        return 0
+    fi
+    local sock
+    sock="$(tmux show-environment SSH_AUTH_SOCK 2> /dev/null)"
+    sock="${sock#SSH_AUTH_SOCK=}"
+    if [[ -S "${sock}" ]]; then
+        export SSH_AUTH_SOCK="${sock}"
+    fi
+}
+
+# zsh can run this before each command, but bash only before each prompt.
+if [[ -n "${ZSH_VERSION}" ]]; then
+    if [[ "${preexec_functions[*]}" != *_tmux_refresh_ssh_auth_sock* ]]; then
+        preexec_functions+=(_tmux_refresh_ssh_auth_sock)
+    fi
+elif [[ "${PROMPT_COMMAND[*]}" != *_tmux_refresh_ssh_auth_sock* ]]; then
+    PROMPT_COMMAND="_tmux_refresh_ssh_auth_sock${PROMPT_COMMAND:+; ${PROMPT_COMMAND}}"
+fi
