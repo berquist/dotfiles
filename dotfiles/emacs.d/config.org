@@ -136,6 +136,15 @@ Fundamental third-party packages that don't go anywhere else.
                                "WORKON_HOME")))
     (when (display-graphic-p)
       (-each ejb/desired-envvars (lambda (envvar) (exec-path-from-shell-copy-env envvar))))))
+
+(defun ejb/refresh-ssh-auth-sock ()
+  "Take SSH_AUTH_SOCK from the emacsclient that made the selected frame.
+The daemon is started by systemd, so it doesn't know about the agent
+forwarded by an SSH connection, and that path changes with each connection."
+  (let ((sock (getenv "SSH_AUTH_SOCK" (selected-frame))))
+    (when (and sock (file-exists-p sock))
+      (setenv "SSH_AUTH_SOCK" sock))))
+(add-hook 'server-after-make-frame-hook #'ejb/refresh-ssh-auth-sock)
 #+END_SRC
 
 * Functions
