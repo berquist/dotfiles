@@ -1,9 +1,11 @@
-;;; emacs-python-test.el --- Test the Python setup -*- lexical-binding: t; -*-
+;;; emacs-python-test.el --- Test the Python and JSON setup -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
 ;; Check how config.org sets up Python buffers: which language server Eglot
 ;; starts, which Flycheck checkers run, and which files Projectile indexes.
+;; Also check which Flycheck checkers run in JSON buffers, since one of them
+;; needs a Python interpreter.
 ;; Loading all of config.org would install packages, so this evaluates only the
 ;; forms for these features, against the package sources that Elpaca cloned.
 ;;
@@ -60,6 +62,13 @@
                     skip)
                   form)))
 
+;; config.org installs this package only if Emacs has no tree-sitter, so define
+;; the part that the configuration needs.
+(define-derived-mode jsonian-mode js-json-mode "JSON"
+  "Stand-in for the mode from the jsonian package.")
+(dolist (checker '(json-python-json json-jq))
+  (flycheck-add-mode checker 'jsonian-mode))
+
 (defun ejb-test/load-forms ()
   "Evaluate the parts of config.org that these tests cover."
   (dolist (name '("ejb/conditional-prepend" "ejb/projectile-root-qchem"
@@ -74,7 +83,11 @@
       ;; Projectile then searches the home directory for projects.
       (eval (ejb-test/without-keywords (ejb-test/package-form package)
                                        '(:ensure :init))
-            t))))
+            t))
+    ;; This one is inside another form.
+    (eval (ejb-test/without-keywords
+           (ejb-test/read-form " *(use-package jsonian$") '(:ensure :init))
+          t)))
 
 (defmacro ejb-test/with-tools (tools &rest body)
   "Run BODY in a new directory where only TOOLS are on variable `exec-path'."
@@ -93,18 +106,21 @@
            ,@body)
        (delete-directory dir t))))
 
-(defun ejb-test/checkers (mode managed)
-  "Return the checkers that run, in order, in a new Python buffer in MODE.
-MANAGED is non-nil if Eglot has a language server for the buffer."
+(defun ejb-test/checkers (mode managed &optional text)
+  "Return the checkers that run, in order, in a new buffer in MODE.
+MANAGED is non-nil if Eglot has a language server for the buffer.  TEXT is
+the content of the buffer, which is empty by default."
   (cl-letf (((symbol-function 'eglot-managed-p) (lambda () managed))
             ((symbol-function 'eglot-flymake-backend) #'ignore)
             ;; Do not start a check, only find out which ones would run.
             ((symbol-function 'flycheck-buffer) #'ignore)
             ((symbol-function 'flycheck-buffer-deferred) #'ignore))
     (with-temp-buffer
-      (setq buffer-file-name (expand-file-name "new.py"))
+      (setq buffer-file-name (expand-file-name "new"))
       (unwind-protect
           (progn
+            (insert (or text ""))
+            (set-buffer-modified-p nil)
             (funcall mode)
             (flycheck-mode 1)
             (when managed
@@ -161,6 +177,22 @@ MANAGED is non-nil if Eglot has a language server for the buffer."
   (ejb-test/with-tools '("python" "python3")
     (should (equal (ejb-test/checkers 'python-mode nil)
                    '(python-pycompile)))))
+
+(ert-deftest ejb-test/json-without-python ()
+  "JSON checking uses jq on a machine that has no Python interpreter."
+  (ejb-test/with-tools '("jq")
+    (should (equal (ejb-test/checkers 'jsonian-mode nil "{}") '(json-jq)))))
+
+(ert-deftest ejb-test/json-empty-buffer ()
+  "An empty JSON buffer opens without an error."
+  (ejb-test/with-tools '("jq" "python" "python3")
+    (should (equal (ejb-test/checkers 'jsonian-mode nil) '(json-jq)))))
+
+(ert-deftest ejb-test/json-with-python ()
+  "JSON checking uses Python first, then jq."
+  (ejb-test/with-tools '("jq" "python" "python3")
+    (should (equal (ejb-test/checkers 'jsonian-mode nil "{}")
+                   '(json-python-json json-jq)))))
 
 (ert-deftest ejb-test/projectile-skips-generated-directories ()
   "Projectile indexes the sources, but not environments and caches."
