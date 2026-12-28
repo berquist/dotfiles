@@ -1075,6 +1075,9 @@ Links:
                      company-backends)))))
 
 (use-package eglot
+  ;; Use the version that comes with Emacs since the latest one needs newer
+  ;; versions of core packages, which Elpaca doesn't install.
+  :ensure nil
   :hook ((prog-mode . eglot-ensure)
          ;; TODO too annoying
          ;; (text-mode . eglot-ensure)
@@ -1095,6 +1098,9 @@ Links:
   ;; TODO too annoying
   ;; (add-to-list 'eglot-server-programs
   ;;              '(text-mode . ("harper-ls" "--stdio")))
+  ;; By default, ty comes after most other servers.
+  (add-to-list 'eglot-server-programs
+               '((python-mode python-ts-mode) . ("ty" "server")))
   (add-to-list 'eglot-server-programs
                '(nim-mode . ("nimlangserver" "nimlsp"))))
 #+END_SRC
@@ -1229,15 +1235,6 @@ ignores configs above the project root (e.g. one in $HOME)."
   :init
   (flymake-mode-on))
 
-;; TODO macro for this idiom
-(defvar ejb/pyright
-  (let ((basedpyright (executable-find "basedpyright"))
-        (pyright (executable-find "pyright")))
-    (if basedpyright
-        basedpyright
-      pyright))
-  "Use basedpyright in place of pyright if available.")
-
 (defun ejb/flycheck-wrapper-debug (command-list)
   (print "ejb/flycheck-wrapper-debug")
   (print command-list)
@@ -1261,7 +1258,6 @@ ignores configs above the project root (e.g. one in $HOME)."
   (flycheck-lsp-exclusive nil)
   (flycheck-markdown-mdl-style "~/.mdlrc")
   (flycheck-mode-line-prefix "FC")
-  (flycheck-python-pyright-executable ejb/pyright)
   (flycheck-yamllintrc "~/.config/yamllint/config")
   :config
   ;; https://github.com/flycheck/flycheck/issues/1762#issuecomment-750458442
@@ -1273,10 +1269,7 @@ ignores configs above the project root (e.g. one in $HOME)."
   ;; json-python-json -> json-jq
   (setq ejb/flycheck-checker-default-json 'json-python-json)
   (flycheck-add-next-checker 'json-python-json 'json-jq t)
-  ;; python-pycompile -> python-ruff -> python-ty -> python-pyright -> python-mypy
-  (setq ejb/flycheck-checker-default-python 'python-pycompile)
-  (flycheck-add-next-checker 'python-pycompile 'python-ruff nil)
-  (flycheck-add-next-checker 'python-ruff 'python-pyright nil)
+  ;; `global-flycheck-eglot-mode' with ty means ty -> ruff -> pycompile
   (flycheck-add-next-checker 'rust-cargo 'rust-clippy)
   :init
   (global-flycheck-mode)
@@ -1816,8 +1809,7 @@ users are likely to use them.
   :ensure nil
   :mode (("\\.ipy\\'" . python-mode))
   :hook ((python-base-mode . (lambda ()
-                               (setq tab-width 4)
-                               (flycheck-select-checker ejb/flycheck-checker-default-python))))
+                               (setq tab-width 4))))
   :custom
   (python-fill-docstring-style 'pep-257-nn)
   (python-indent-guess-indent-offset nil)
@@ -1837,15 +1829,6 @@ users are likely to use them.
   :custom
   (numpydoc-insertion-style 'nil)
   (numpydoc-insert-examples-block nil))
-
-(use-package flycheck-ty
-  :after flycheck
-  :ensure (:type git :host github :repo "oerc0122/flycheck-ty")
-  :config
-  ;; python-pycompile -> python-ruff -> python-ty -> python-pyright -> python-mypy
-  ;; (lints should come after type checking)
-  (flycheck-remove-next-checker 'python-ty 'python-ruff)
-  (flycheck-add-next-checker 'python-ruff 'python-ty nil))
 #+end_src
 
 ** Leftovers

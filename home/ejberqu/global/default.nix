@@ -17,7 +17,6 @@ in
       # cli/tui
       autoconf
       automake
-      basedpyright
       bat
       bear
       ccache
@@ -46,11 +45,8 @@ in
       (python3.withPackages (
         ps: with ps; [
           editorconfig
-          flake8
           git-filter-repo
           libxml2
-          mypy
-          pylint
           yamllint
         ]
       ))
@@ -59,6 +55,7 @@ in
       ruff
       shellcheck
       tree
+      ty
       uv
       wget
       yq

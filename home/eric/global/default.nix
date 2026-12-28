@@ -16,7 +16,6 @@ in
     homeDirectory = lib.mkDefault "/home/${config.home.username}";
     packages = with pkgs; [
       # cli/tui
-      basedpyright
       bat
       difftastic
       duf
@@ -40,11 +39,8 @@ in
       (python3.withPackages (
         ps: with ps; [
           editorconfig
-          flake8
           git-filter-repo
           libxml2
-          mypy
-          pylint
           yamllint
         ]
       ))
@@ -54,6 +50,7 @@ in
       shellcheck
       tmux
       tree
+      ty
       uv
       wget
       yq
