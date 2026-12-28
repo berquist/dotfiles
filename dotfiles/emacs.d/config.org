@@ -1254,7 +1254,6 @@ ignores configs above the project root (e.g. one in $HOME)."
         (funcall fn checker property)))
   (advice-add 'flycheck-checker-get :around 'my/flycheck-checker-get)
   ;; json-python-json -> json-jq
-  (setq ejb/flycheck-checker-default-json 'json-python-json)
   (flycheck-add-next-checker 'json-python-json 'json-jq t)
   ;; `global-flycheck-eglot-mode' with ty means ty -> ruff -> pycompile
   (flycheck-add-next-checker 'rust-cargo 'rust-clippy)
@@ -2149,9 +2148,7 @@ current buffer, return its path, otherwise nil."
       ;; Don't use jsonian when tree-sitter is available.
       (progn
         (use-package jsonian
-          :hook ((jsonian-mode . (lambda ()
-                                   (flycheck-select-checker ejb/flycheck-checker-default-json)))
-                 (jsonian-mode . hs-minor-mode))
+          :hook (jsonian-mode . hs-minor-mode)
           ;; TODO do I also need to add jsonian-c-mode here?
           :init
           (jsonian-enable-flycheck))
