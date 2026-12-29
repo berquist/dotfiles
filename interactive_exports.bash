@@ -7,6 +7,14 @@ if [[ -t 0 ]]; then
     stty -ixon
 fi
 
+# An Emacs daemon does not see the TERMINFO that Ghostty sets in its shells,
+# but it does search ~/.terminfo.  macOS names the "x" directory "78".
+if [[ "${TERM}" == "xterm-ghostty" &&
+    ! -e "${HOME}/.terminfo/x/xterm-ghostty" &&
+    ! -e "${HOME}/.terminfo/78/xterm-ghostty" ]]; then
+    infocmp -x xterm-ghostty | tic -x -o "${HOME}/.terminfo" - 2> /dev/null
+fi
+
 if command -v virtualenvwrapper_lazy.sh > /dev/null 2>&1; then
     # shellcheck source=/dev/null
     source "$(command -v virtualenvwrapper_lazy.sh)"
