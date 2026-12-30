@@ -139,8 +139,10 @@ Fundamental third-party packages that don't go anywhere else.
 
 (defun ejb/refresh-ssh-auth-sock ()
   "Take SSH_AUTH_SOCK from the emacsclient that made the selected frame.
+
 The daemon is started by systemd, so it doesn't know about the agent
-forwarded by an SSH connection, and that path changes with each connection."
+forwarded by an SSH connection, and that path changes with each
+connection."
   (let ((sock (getenv "SSH_AUTH_SOCK" (selected-frame))))
     (when (and sock (file-exists-p sock))
       (setenv "SSH_AUTH_SOCK" sock))))
@@ -148,13 +150,16 @@ forwarded by an SSH connection, and that path changes with each connection."
 
 (defun ejb/save-tty-colors ()
   "Save the color table that Emacs just made for the selected terminal.
-Emacs has only one table for all terminals, so opening a frame on a terminal
-with a different number of colors breaks the colors of the other frames."
+
+Emacs has only one table for all terminals, so opening a frame on a
+terminal with a different number of colors breaks the colors of the
+other frames."
   (set-terminal-parameter nil 'ejb/tty-colors tty-defined-color-alist))
 (add-hook 'tty-setup-hook #'ejb/save-tty-colors)
 
 (defun ejb/tty-color-alist (orig-fun &optional frame)
   "Return the color table saved for the terminal of FRAME.
+
 If there is none, call ORIG-FUN, which is `tty-color-alist'."
   (or (terminal-parameter frame 'ejb/tty-colors)
       (funcall orig-fun frame)))
