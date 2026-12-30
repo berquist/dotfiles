@@ -1085,7 +1085,8 @@ Links:
   ;; TODO too annoying
   ;; (add-to-list 'eglot-server-programs
   ;;              '(text-mode . ("harper-ls" "--stdio")))
-  ;; By default, ty comes after most other servers.
+  ;; By default, ty comes after most other servers, none of which are worth
+  ;; using at this point.
   (add-to-list 'eglot-server-programs
                '((python-mode python-ts-mode) . ("ty" "server")))
   (add-to-list 'eglot-server-programs
