@@ -1089,7 +1089,11 @@ Links:
   (add-to-list 'eglot-server-programs
                '((python-mode python-ts-mode) . ("ty" "server")))
   (add-to-list 'eglot-server-programs
-               '(nim-mode . ("nimlangserver" "nimlsp"))))
+               '(nim-mode . ("nimlangserver" "nimlsp")))
+  ;; Eglot currently only has `nix-mode', and the default was '("nil"
+  ;; "rnix-lsp" "nixd").
+  (add-to-list 'eglot-server-programs
+               '((nix-mode nix-ts-mode) . ("nixd"))))
 #+END_SRC
 
 * Debuggers
