@@ -145,6 +145,20 @@ forwarded by an SSH connection, and that path changes with each connection."
     (when (and sock (file-exists-p sock))
       (setenv "SSH_AUTH_SOCK" sock))))
 (add-hook 'server-after-make-frame-hook #'ejb/refresh-ssh-auth-sock)
+
+(defun ejb/save-tty-colors ()
+  "Save the color table that Emacs just made for the selected terminal.
+Emacs has only one table for all terminals, so opening a frame on a terminal
+with a different number of colors breaks the colors of the other frames."
+  (set-terminal-parameter nil 'ejb/tty-colors tty-defined-color-alist))
+(add-hook 'tty-setup-hook #'ejb/save-tty-colors)
+
+(defun ejb/tty-color-alist (orig-fun &optional frame)
+  "Return the color table saved for the terminal of FRAME.
+If there is none, call ORIG-FUN, which is `tty-color-alist'."
+  (or (terminal-parameter frame 'ejb/tty-colors)
+      (funcall orig-fun frame)))
+(advice-add 'tty-color-alist :around #'ejb/tty-color-alist)
 #+END_SRC
 
 * Functions
